@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Завдання 1.1 — Лінійний графік з трендами</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+</head>
+<body>
+  <div style="width: 850px; margin: 20px auto;">
+    <canvas id="lineChart"></canvas>
+  </div>
+  <script>
+    const ctx = document.getElementById('lineChart').getContext('2d');
+    const months = ['Січень', 'Лютий', 'Березень', 'Квітень', 'Травень', 'Червень',
+                    'Липень', 'Серпень', 'Вересень', 'Жовтень', 'Листопад', 'Грудень'];
+    const sales = [120, 135, 145, 160, 175, 190, 185, 200, 210, 225, 240, 255];
+    const trend = [115, 125, 135, 145, 155, 165, 175, 185, 195, 205, 215, 225];
+
+    new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: months,
+        datasets: [
+          {
+            label: 'Фактичні продажі',
+            data: sales,
+            borderColor: 'rgb(54, 162, 235)',
+            backgroundColor: 'rgba(54, 162, 235, 0.2)',
+            tension: 0.15
+          },
+          {
+            label: 'Тренд',
+            data: trend,
+            borderColor: 'rgb(255, 99, 132)',
+            backgroundColor: 'rgba(255, 99, 132, 0.2)',
+            borderDash: [6, 6],
+            tension: 0.15
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          title: {
+            display: true,
+            text: 'Продажі компанії за рік',
+            font: { size: 16 }
+          },
+          legend: { position: 'top' }
+        },
+        scales: {
+          x: {
+            title: { display: true, text: 'Місяць' }
+          },
+          y: {
+            beginAtZero: true,
+            title: { display: true, text: 'Тисячі гривень' }
+          }
+        }
+      }
+    });
+  </script>
+</body>
+</html>

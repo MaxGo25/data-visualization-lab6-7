@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Завдання 3.2 — Heatmap</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.18.0/plotly.min.js"></script>
+</head>
+<body>
+  <div id="heatmap" style="width: 750px; height: 550px; margin: 0 auto;"></div>
+  <script>
+    const labels = ['Температура', 'Вологість', 'Тиск', 'Швидкість вітру'];
+    const matrix = [
+      [1.0, -0.7,  0.3,  0.1],
+      [-0.7, 1.0, -0.2, -0.4],
+      [0.3, -0.2,  1.0,  0.6],
+      [0.1, -0.4,  0.6,  1.0]
+    ];
+
+    const data = [{
+      z: matrix,
+      x: labels,
+      y: labels,
+      type: 'heatmap',
+      colorscale: 'Viridis',
+      text: matrix.map(row => row.map(v => v.toFixed(1))),
+      texttemplate: '%{text}',
+      textfont: { size: 14 }
+    }];
+
+    const layout = {
+      title: 'Кореляційна матриця показників погоди',
+      xaxis: { title: 'Показники' },
+      yaxis: { title: 'Показники', autorange: 'reversed' }
+    };
+
+    Plotly.newPlot('heatmap', data, layout);
+  </script>
+</body>
+</html>

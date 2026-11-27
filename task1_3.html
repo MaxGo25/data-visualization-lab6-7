@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Завдання 1.3 — Стовпчикова діаграма</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+</head>
+<body>
+  <div style="width: 850px; margin: 20px auto;">
+    <canvas id="barChart"></canvas>
+  </div>
+  <script>
+    const barCtx = document.getElementById('barChart').getContext('2d');
+    new Chart(barCtx, {
+      type: 'bar',
+      data: {
+        labels: ['Інформатика', 'Економіка', 'Маркетинг', 'Дизайн', 'Психологія'],
+        datasets: [
+          {
+            label: '2021 рік',
+            data: [45, 38, 25, 20, 30],
+            backgroundColor: 'rgba(54, 162, 235, 0.8)'
+          },
+          {
+            label: '2022 рік',
+            data: [52, 35, 30, 25, 33],
+            backgroundColor: 'rgba(255, 206, 86, 0.8)'
+          },
+          {
+            label: '2023 рік',
+            data: [58, 40, 35, 28, 37],
+            backgroundColor: 'rgba(75, 192, 192, 0.8)'
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          title: {
+            display: true,
+            text: 'Порівняння кількості студентів за спеціальностями (2021–2023 рр.)',
+            font: { size: 16 }
+          },
+          legend: { position: 'top' }
+        },
+        scales: {
+          x: { title: { display: true, text: 'Спеціальність' } },
+          y: {
+            beginAtZero: true,
+            title: { display: true, text: 'Кількість студентів' }
+          }
+        }
+      }
+    });
+  </script>
+</body>
+</html>

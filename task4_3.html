@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Завдання 4.3 — Candlestick Charts</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/apexcharts/3.35.0/apexcharts.min.js"></script>
+</head>
+<body>
+  <div id="candlestickChart" style="max-width: 820px; margin: 20px auto;"></div>
+  <script>
+    const options = {
+      series: [{
+        data: [
+          { x: '2023-01-01', y: [100, 105, 98, 103] },
+          { x: '2023-01-02', y: [103, 108, 101, 106] },
+          { x: '2023-01-03', y: [106, 109, 104, 105] },
+          { x: '2023-01-04', y: [105, 107, 102, 104] },
+          { x: '2023-01-05', y: [104, 110, 103, 108] },
+          { x: '2023-01-06', y: [108, 112, 106, 111] },
+          { x: '2023-01-07', y: [111, 114, 109, 110] }
+        ]
+      }],
+      chart: { type: 'candlestick', height: 400 },
+      title: { text: 'Графік ціни акцій фондової біржі', align: 'center' },
+      plotOptions: {
+        candlestick: {
+          colors: { upward: '#00B746', downward: '#EF403C' }
+        }
+      },
+      xaxis: { type: 'category' },
+      yaxis: { tooltip: { enabled: true }, title: { text: 'Ціна' } }
+    };
+
+    new ApexCharts(document.querySelector("#candlestickChart"), options).render();
+  </script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Завдання 3.1 — 3D Surface Plot</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.18.0/plotly.min.js"></script>
+</head>
+<body>
+  <div id="surface3d" style="width: 800px; height: 580px; margin: 0 auto;"></div>
+  <script>
+    const size = 50;
+    const x = [], y = [], z = [];
+    for (let i = 0; i < size; i++) {
+      x[i] = -5 + (10 * i / (size - 1));
+      y[i] = -5 + (10 * i / (size - 1));
+    }
+    for (let i = 0; i < size; i++) {
+      z[i] = [];
+      for (let j = 0; j < size; j++) {
+        z[i][j] = x[i] * x[i] + y[j] * y[j];
+      }
+    }
+
+    const data = [{
+      z: z,
+      x: x,
+      y: y,
+      type: 'surface',
+      colorscale: 'Viridis'
+    }];
+
+    const layout = {
+      title: '3D Поверхня: z = x² + y²',
+      scene: {
+        xaxis: { title: 'X' },
+        yaxis: { title: 'Y' },
+        zaxis: { title: 'Z' }
+      }
+    };
+
+    Plotly.newPlot('surface3d', data, layout);
+  </script>
+</body>
+</html>

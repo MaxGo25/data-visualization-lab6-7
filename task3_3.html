@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Завдання 3.3 — Box Plot</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.18.0/plotly.min.js"></script>
+</head>
+<body>
+  <div id="boxplot" style="width: 800px; height: 520px; margin: 0 auto;"></div>
+  <script>
+    const subjects = [
+      { name: 'Математика', y: [85, 90, 78, 92, 88, 76, 94, 82, 87, 91] },
+      { name: 'Фізика',     y: [72, 85, 69, 88, 91, 74, 86, 79, 83, 77] },
+      { name: 'Хімія',      y: [88, 92, 85, 89, 94, 87, 91, 86, 90, 93] },
+      { name: 'Біологія',   y: [76, 82, 79, 85, 88, 74, 86, 81, 84, 80] }
+    ];
+
+    const traces = subjects.map(s => ({
+      y: s.y,
+      name: s.name,
+      type: 'box',
+      boxpoints: 'all',
+      jitter: 0.3,
+      pointpos: -1.6
+    }));
+
+    const layout = {
+      title: 'Розподіл оцінок студентів за предметами',
+      xaxis: { title: 'Предмети' },
+      yaxis: { title: 'Оцінки' }
+    };
+
+    Plotly.newPlot('boxplot', traces, layout);
+  </script>
+</body>
+</html>

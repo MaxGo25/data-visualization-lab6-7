@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Завдання 4.2 — Radial Bar Charts</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/apexcharts/3.35.0/apexcharts.min.js"></script>
+</head>
+<body>
+  <div id="radialChart" style="max-width: 600px; margin: 20px auto;"></div>
+  <script>
+    const options = {
+      series: [87, 73, 92, 68],
+      chart: { height: 420, type: 'radialBar' },
+      colors: ['#2E93fA', '#FF9800', '#00E396', '#FF4560'],
+      plotOptions: {
+        radialBar: {
+          dataLabels: {
+            name: { fontSize: '18px' },
+            value: { fontSize: '16px', formatter: val => val + '%' },
+            total: {
+              show: true,
+              label: 'Середній',
+              formatter: () => '80%'
+            }
+          }
+        }
+      },
+      labels: ['Продажі', 'Маркетинг', 'IT', 'HR'],
+      legend: { show: true, position: 'left' },
+      title: { text: 'Прогрес виконання цілей відділів компанії', align: 'center' }
+    };
+
+    new ApexCharts(document.querySelector("#radialChart"), options).render();
+  </script>
+</body>
+</html>

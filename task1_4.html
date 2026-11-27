@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Завдання 1.4 — Радарна діаграма</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+</head>
+<body>
+  <div style="width: 650px; margin: 20px auto;">
+    <canvas id="radarChart"></canvas>
+  </div>
+  <script>
+    const radarCtx = document.getElementById('radarChart').getContext('2d');
+    new Chart(radarCtx, {
+      type: 'radar',
+      data: {
+        labels: ['HTML/CSS', 'JavaScript', 'Python', 'Бази даних', 'Дизайн', 'Комунікація'],
+        datasets: [{
+          label: 'Рівень навичок (0–10)',
+          data: [8, 7, 6, 5, 4, 9],
+          fill: true,
+          backgroundColor: 'rgba(54, 162, 235, 0.25)',
+          borderColor: 'rgb(54, 162, 235)',
+          pointBackgroundColor: 'rgb(54, 162, 235)',
+          pointBorderColor: '#fff'
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          title: {
+            display: true,
+            text: 'Оцінка навичок розробника',
+            font: { size: 16 }
+          }
+        },
+        scales: {
+          r: {
+            min: 0,
+            max: 10,
+            ticks: { stepSize: 2 }
+          }
+        }
+      }
+    });
+  </script>
+</body>
+</html>

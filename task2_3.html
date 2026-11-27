@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Завдання 2.3 — Анімовані бар чарти</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; }
+    button {
+      padding: 10px 20px; font-size: 14px; background: #4169E1; color: #fff;
+      border: none; border-radius: 5px; cursor: pointer; margin-top: 10px;
+    }
+    button:hover { background: #3154b8; }
+  </style>
+</head>
+<body>
+  <h3>Зміна рейтингу фільмів (Анімація)</h3>
+  <div id="barchart"></div>
+  <button onclick="toggleRating()">Запустити анімацію</button>
+  <script>
+    const movies = [
+      {title: "Фільм А", start: 6.5, end: 8.2},
+      {title: "Фільм Б", start: 7.1, end: 7.8},
+      {title: "Фільм В", start: 5.9, end: 6.7},
+      {title: "Фільм Г", start: 8.3, end: 9.1},
+      {title: "Фільм Д", start: 4.2, end: 5.5}
+    ];
+    let isEnd = false;
+
+    const margin = {top: 30, right: 30, bottom: 40, left: 50};
+    const width = 700 - margin.left - margin.right;
+    const height = 380 - margin.top - margin.bottom;
+
+    const svg = d3.select("#barchart").append("svg")
+      .attr("width", width + margin.left + margin.right)
+      .attr("height", height + margin.top + margin.bottom)
+      .append("g").attr("transform", `translate(${margin.left},${margin.top})`);
+
+    const x = d3.scaleBand().domain(movies.map(d => d.title)).range([0, width]).padding(0.3);
+    const y = d3.scaleLinear().domain([0, 10]).range([height, 0]);
+
+    svg.append("g").attr("transform", `translate(0,${height})`).call(d3.axisBottom(x));
+    svg.append("g").call(d3.axisLeft(y));
+
+    const bars = svg.selectAll(".bar").data(movies).enter().append("rect")
+      .attr("x", d => x(d.title))
+      .attr("y", d => y(d.start))
+      .attr("width", x.bandwidth())
+      .attr("height", d => height - y(d.start))
+      .attr("fill", "#4169E1");
+
+    const labels = svg.selectAll(".val").data(movies).enter().append("text")
+      .attr("x", d => x(d.title) + x.bandwidth() / 2)
+      .attr("y", d => y(d.start) - 6)
+      .attr("text-anchor", "middle").attr("font-size", "13px")
+      .text(d => d.start);
+
+    function toggleRating() {
+      isEnd = !isEnd;
+      bars.transition().duration(900)
+        .attr("y", d => y(isEnd ? d.end : d.start))
+        .attr("height", d => height - y(isEnd ? d.end : d.start))
+        .attr("fill", isEnd ? "#2ca02c" : "#4169E1");
+
+      labels.transition().duration(900)
+        .attr("y", d => y(isEnd ? d.end : d.start) - 6)
+        .text(d => isEnd ? d.end : d.start);
+    }
+  </script>
+</body>
+</html>
